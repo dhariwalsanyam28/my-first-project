@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieHub - Online Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="FoodieHub home">
+        <span class="brand-mark">F</span>
+        <span>FoodieHub</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart</a>
+        <a href="#order">Order</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Fresh food, fast delivery</p>
+        <h1>Order your favorite meals in a few simple steps.</h1>
+        <p class="hero-text">
+          Browse popular dishes, add items to your cart, and place your order with a smooth responsive experience.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#menu">Explore Menu</a>
+          <a class="btn secondary" href="#order">Place Order</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Featured meal">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Fresh pizza with toppings">
+        <div class="delivery-card">
+          <span>30 min</span>
+          <strong>Average Delivery</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats" aria-label="Platform highlights">
+      <div>
+        <strong>25+</strong>
+        <span>Food Items</span>
+      </div>
+      <div>
+        <strong>4.8</strong>
+        <span>User Rating</span>
+      </div>
+      <div>
+        <strong>100%</strong>
+        <span>Responsive UI</span>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Our menu</p>
+        <h2>Choose from popular food categories</h2>
+      </div>
+
+      <div class="filters" aria-label="Food categories">
+        <button class="filter-btn active" type="button" data-category="all">All</button>
+        <button class="filter-btn" type="button" data-category="pizza">Pizza</button>
+        <button class="filter-btn" type="button" data-category="burger">Burger</button>
+        <button class="filter-btn" type="button" data-category="indian">Indian</button>
+        <button class="filter-btn" type="button" data-category="dessert">Dessert</button>
+      </div>
+
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="section order-layout">
+      <div class="cart-panel" id="cart">
+        <div class="section-heading compact">
+          <p class="eyebrow">Your cart</p>
+          <h2>Review selected items</h2>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <p class="empty-cart">Your cart is empty. Add food items from the menu.</p>
+        </div>
+        <div class="cart-summary">
+          <div>
+            <span>Subtotal</span>
+            <strong id="subtotal">₹0</strong>
+          </div>
+          <div>
+            <span>Delivery</span>
+            <strong id="delivery">₹0</strong>
+          </div>
+          <div class="total">
+            <span>Total</span>
+            <strong id="total">₹0</strong>
+          </div>
+        </div>
+      </div>
+
+      <form class="checkout-form" id="order" novalidate>
+        <div class="section-heading compact">
+          <p class="eyebrow">Checkout</p>
+          <h2>Place your order</h2>
+        </div>
+
+        <label>
+          Full Name
+          <input type="text" id="customerName" placeholder="Enter your name">
+          <small class="error"></small>
+        </label>
+
+        <label>
+          Mobile Number
+          <input type="tel" id="mobile" placeholder="10 digit mobile number">
+          <small class="error"></small>
+        </label>
+
+        <label>
+          Delivery Address
+          <textarea id="address" rows="4" placeholder="House number, area, city"></textarea>
+          <small class="error"></small>
+        </label>
+
+        <label>
+          Payment Method
+          <select id="payment">
+            <option value="">Select payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+          </select>
+          <small class="error"></small>
+        </label>
+
+        <button class="btn primary full" type="submit">Confirm Order</button>
+        <p class="success-message" id="successMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>FoodieHub Online Food Delivery Platform</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
